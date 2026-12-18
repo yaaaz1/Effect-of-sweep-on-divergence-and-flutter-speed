@@ -1,13 +1,14 @@
 %% SWEPT-WING 3-DOF MODEL: frequency, damping, divergence and flutter vs speed
 % Generalized coordinates: q1 = bending phi1 = xi^2, q2 = bending phi2 = xi^3,
 %                          q3 = torsion psi = xi, with xi = y0/s0.
-% Structure on s0; aerodynamics on s (NACA Report 1014: rho*V_n*s0 = rho*V*s, V_n = V*cos(Lam)).
-% Strip-theory integrals: Wright & Cooper eq. 7.39-7.44 (stiffness), 10.12-10.14 (damping).
-% ASSUMPTION: the dynamic damping uses the unswept form; the sweep slope terms (dphi/dy,
-%             NACA eq. 6) are neglected (about 3% at 60 deg, NACA 1014).
+% Frequency and damping vs speed for sweep angles Lam, plus divergence and flutter speeds.
+% Matrices: book eq. 10.8-10.10, 10.14 (unswept damping) and eq. 7.44 (aero stiffness with sweep).
+% Convention: s = projected semi-span (fixed), s0 = s/cos(Lam) (structural length).
+% Aero damping and stiffness use prefactor s.
+% ASSUMPTION: the unswept damping form (eq. 10.14) is used for all Lam.
 % Divergence: first sign change of det(K_eff).
 % Flutter: first speed where the damping of an oscillatory mode (f > 0.1 Hz) becomes <= 0,
-%          accepted only if below the divergence speed.
+% accepted only if below the divergence speed.
 
 clear; clc; close all
 
