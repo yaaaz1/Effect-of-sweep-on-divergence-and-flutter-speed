@@ -28,12 +28,12 @@ Further development of the aeroelastic formulation through the introduction of a
 
 ## Main features
 
-- Progressive development from a straight-wing to a swept-wing configuration.
-- Aeroelastic modelling based on bending–torsion coupling.
-- Investigation of forward-swept and backward-swept configurations.
-- Evaluation of aeroelastic response through damping ratio and linear frequency trends with airspeed.
-- Evaluation of flutter and divergence velocities.
-- Extension of the original 2-DOF formulation to a 3-DOF model.
+- Progressive development from a straight-wing to a swept-wing configuration;
+- Aeroelastic modelling based on bending–torsion coupling;
+- Investigation of forward-swept and backward-swept configurations;
+- Evaluation of aeroelastic response through damping ratio and linear frequency trends with airspeed;
+- Evaluation of flutter and divergence velocities;
+- Extension of the original 2-DOF formulation to a 3-DOF model;
 - MATLAB-based implementation and visualisation.
 
 ## Requirements
