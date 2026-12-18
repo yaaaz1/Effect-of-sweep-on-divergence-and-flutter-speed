@@ -237,8 +237,8 @@ for iL = 1:nL
 
         for iV = 1:nV
             V = Vel(iV); q = 0.5*rho*V^2; p = rho*V;
-            C = [p*c*s0*a/10, 0;
-                 -p*c^2*s0*e*a/8, -p*c^3*s0*Mth/24] + alpha*A + beta*E;
+            C = [p*c*s*a/10, 0;
+                 -p*c^2*s*e*a/8, -p*c^3*s*Mth/24] + alpha*A + beta*E;
             Ka = [2*c*a*cL*sL*q*(1/4 - (2*xA*sL)/(3*s0) + (xA^2*sL^2)/(2*s0^2)), ...
                   c*a*cL^2*q*(s0/4 - (2*xA*sL)/3 + (xA^2*sL^2)/(2*s0));
                  -2*c*a*xA*cL^2*sL*q*(1/3 - (xA*sL)/(2*s0)), ...
@@ -268,7 +268,7 @@ for iL = 1:nL
     for jj = 1:nM
         for iV = 1:nV-1
             if damp(jj,iV,iL) > 0 && damp(jj,iV+1,iL) <= 0 && ...
-               freq(jj,iV,iL) > 0 && freq(jj,iV+1,iL) > 0
+               freq(jj,iV,iL) > 0.1 && freq(jj,iV+1,iL) > 0.1
                 g1 = damp(jj,iV,iL); g2 = damp(jj,iV+1,iL);
                 Vf = Vel(iV) - g1*(Vel(iV+1)-Vel(iV))/(g2-g1);
                 if (isnan(Vdiv(iL)) || Vf < Vdiv(iL)) && (isnan(Vflu(iL)) || Vf < Vflu(iL))
