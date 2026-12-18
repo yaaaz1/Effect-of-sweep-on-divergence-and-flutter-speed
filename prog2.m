@@ -1,4 +1,4 @@
-%% SWEPT-WING MODEL, 2-DOF BINARY: frequency and damping ratio vs speed
+%% SWEPT-WING 2-DOF BINARY MODEL: frequency and damping ratio vs speed
 % Matrices as in Wright & Cooper, Sect. 10.2 (eq. 10.8-10.10, 10.14)
 % and, for the sweep, eq. 7.44.
 
