@@ -1,4 +1,4 @@
-%% STRAIGHT-WING 2-DOF BINARY MODEL: frequency and damping vs speed
+%% STRAIGHT-WING 2-DOF BINARY MODEL: frequency and damping ratio vs speed 
 % Matrices: book eq. 10.8-10.10, 10.14 (unswept damping) and eq. 7.42-7.44 at Lambda = 0.
 % Straight wing: s = s0 (no sweep), all terms use the semi-span s.
 % ASSUMPTION: unsteady damping only through Mthetadot = -1.2 (book eq. 10.14).
