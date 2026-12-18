@@ -53,7 +53,8 @@ for iL = 1 : nL
     cL = cos(Lambda);
     sL = sin(Lambda);
     s0 = s / cL;
-
+    aX = xA * sL / s0;   % shifted position of the aerodynamic centre
+    
     %% Inertia matrix (bending-torsion, book eq. 10.8)
     a11 = (m * s0 * c) / 5;
     a12 = (m * s0) / 4 * (c^2 / 2 - c * xf);
@@ -81,11 +82,11 @@ for iL = 1 : nL
         q = 0.5 * rho * V^2;    % dynamic pressure
         p = rho * V;
 
-        % Aerodynamic damping (book eq. 10.14, unswept form)
-        C_eff = [p * c * s0 * a / 10, 0;
-                -p * c^2 * s0 * e * a / 8, -p * c^3 * s0 * Mthetadot / 24] ...
+        % Aerodynamic damping (prefactor s; equals eq. 10.14 at Lambda = 0) + structural damping
+        C_eff = [0.5 * p * c * a * s * (1/5 - aX/2 + aX^2/3), 0;
+                 -0.5 * p * c * a * s * xA * cL * (1/4 - aX/3), -p * c^3 * s * Mthetadot / 24] ...
                 + alpha * A + beta * E;
-
+                
         % Aerodynamic stiffness (book eq. 7.44, with sweep)
         K_aero = [2 * c * a * cL * sL * q * (1/4 - (2 * xA * sL)/(3 * s0) + (xA^2 * sL^2)/(2 * s0^2)), ...
                   c * a * cL^2 * q * (s0/4 - (2 * xA * sL)/3 + (xA^2 * sL^2)/(2 * s0));
