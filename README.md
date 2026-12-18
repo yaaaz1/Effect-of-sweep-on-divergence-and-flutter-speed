@@ -44,7 +44,7 @@ Further development of the aeroelastic formulation through the introduction of a
 
 1. Download or clone the repository
 2. Open MATLAB
-3. Run app_aeroelastic.m
+3. Type "app_aeroelastic" in the Command Window
 4. Select the desired analysis stage
 5. Set the model parameters and run the corresponding analysis
 
