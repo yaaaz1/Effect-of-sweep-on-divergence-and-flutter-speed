@@ -1,5 +1,5 @@
 function app_aeroelastic
-% App built from the course programs:
+% App built from the course programmes:
 %   Model 1: prog.m            - straight wing, 2-DoF (V-f, V-g, Lambda = 0)
 %   Model 2: prog2.m / prog3.m - swept wing, 2-DoF (V-f, V-g, Vdiv and Vflu vs Lambda)
 %   Model 3: prog4.m           - swept wing, 3-DoF (V-f, V-g, Vdiv and Vflu vs Lambda)
@@ -134,7 +134,7 @@ runCalc();
             else, legend(axCrit, 'off'); end
         end
 
-        % V-f and V-g at the angle chosen with the slider
+        % V-f and V-g at the angle chosen with the sweep
         [~, iL] = min(abs(R.Lam - sldLam.Value));
         lamVal = R.Lam(iL);
 
@@ -180,7 +180,7 @@ runCalc();
         end
         fclose(fid);
 
-        % frequencies and damping ratio of all modes, every speed, at the slider angle
+        % frequencies and damping ratio of all modes, every speed, at the sweep angle
         [~, iL] = min(abs(R.Lam - sldLam.Value));
         fid2 = fopen('freq_damp.txt', 'w');
         fprintf(fid2, 'V [m/s]\t');
@@ -204,7 +204,7 @@ runCalc();
 
 end
 
-%% COMPUTATION (formulas from the programs)
+%% COMPUTATION (formulas from the programmes)
 function R = computeModel(model, Lam, P)
 s = 7.5; c = 2; m = 100; rho = 1.225; a = 2*pi;
 Mth = -1.2;     % unsteady pitch-rate term (prog, prog2, prog3, prog4)
@@ -290,7 +290,7 @@ for iL = 1:nL
         end
     end
 
-    % mode tracking (as in the programs)
+    % mode tracking (as in the programmes)
     [freq(:,:,iL), damp(:,:,iL)] = trackModes(freq(:,:,iL), damp(:,:,iL));
 end
 
