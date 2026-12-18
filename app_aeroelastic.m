@@ -204,7 +204,6 @@ for iL = 1:nL
              0, 0, GJ/s0];
         [alpha, beta] = rayleigh(A, E, z);
 
-        aX  = xA*sL/s0;
         Zf  = {@(x) (x-aX).^2, @(x) (x-aX).^3, @(x) -xA*cL*(x-aX)};
         Akf = {@(x) 2*sL*x/s0, @(x) 3*sL*x.^2/s0, @(x) cL*x};
         Avf = {@(x) x.^2, @(x) x.^3, @(x) 0*x};
