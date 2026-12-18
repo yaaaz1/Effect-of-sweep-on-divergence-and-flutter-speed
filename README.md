@@ -38,9 +38,8 @@ Further development of the aeroelastic formulation through the introduction of a
 
 ## Requirements
 
-- MATLAB R2024b or later (latest release recommended)
-- No additional toolboxes required (base MATLAB only)
-  
+- MATLAB
+
 ## How to run
 
 1. Download or clone the repository
@@ -54,9 +53,8 @@ Further development of the aeroelastic formulation through the introduction of a
 - Strip theory: aerodynamic loads are computed per unit span.
 - Aerodynamic integrals are taken over the projected span s; the structural model uses the structural span s₀ = s/cos Λ.
 - The straight-wing model uses the unswept aerodynamic damping of the reference book (eq. 10.14).
-- The sweep-dependent aerodynamic damping used for the swept models is an extension of this work, not taken from the reference book, and it is not verified against experiments.
-- M_θ̇ = −1.2 is constant; wake effects are neglected.
-- Structural damping is 1 % in both modes (Rayleigh damping).
+- M_θ̇ = −1.2 is constant, so wake effects are neglected.
+- Structural damping is 1% in both modes (Rayleigh damping).
 - Flutter is accepted only below the divergence speed.
 
 ## Purpose
