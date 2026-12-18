@@ -1,5 +1,4 @@
-%% SWEPT-WING 2-DOF BINARY MODEL
-% Frequency and damping vs speed for sweep angles Lam, plus divergence and flutter speeds.
+%% SWEPT-WING 2-DOF BINARY MODEL: frequency and damping vs speed for sweep angles Lam, plus divergence and flutter speeds.
 % Matrices: book eq. 10.8-10.10, 10.14 (unswept damping) and eq. 7.44 (aero stiffness with sweep).
 % Convention: s = projected semi-span (fixed), s0 = s/cos(Lam) (structural length).
 % Aero damping and stiffness use prefactor s.
