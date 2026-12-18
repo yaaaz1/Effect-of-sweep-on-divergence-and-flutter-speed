@@ -6,7 +6,7 @@
 % ASSUMPTION: the unswept damping form (eq. 10.14) is used for all Lam.
 % Divergence: first sign change of det(K_eff).
 % Flutter: first speed where the damping of an oscillatory mode (f > 0.1 Hz) becomes <= 0,
-%          accepted only if below the divergence speed.
+% accepted only if below the divergence speed.
 
 clear; clc; close all
 
