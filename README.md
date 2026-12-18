@@ -9,21 +9,21 @@ The analysis begins with a standard 2-DOF straight-wing model, in which heave an
 
 The MATLAB application brings together the following four analysis stages:
 
-### 1. 2-DOF straight-wing model (prog.m)
+### 1. 2-DOF straight-wing model (`prog.m`)
 Development of the standard 2-DOF straight-wing model, considering two degrees of freedom: 
 - Heave (bending displacement): represented by one assumed bending shape;
 - Pitch (torsional rotation): represented by one assumed torsional shape.
 
 The aeroelastic behaviour is then analysed across a range of airspeeds by tracking the corresponding changes in damping ratio and linear frequency.
 
-### 2. 2-DOF swept-wing model (prog2.m)
+### 2. 2-DOF swept-wing model (`prog2.m`)
 Extension of the baseline formulation to swept-wing configurations, accounting for the effects of the sweep angle on the aeroelastic system. 
 The programme is checked by setting the sweep angle to zero and verifying that the resulting aeroelastic response matches that of the baseline straight-wing model.
 
-### 3. Swept-wing flutter and divergence analysis (prog3.m)
+### 3. Swept-wing flutter and divergence analysis (`prog3.m`)
 Extension of the swept-wing model to investigate aeroelastic stability and determine the critical flutter and divergence velocities as a function of the sweep angle.
 
-### 4. Swept-wing model with an additional degree of freedom (prog4.m)
+### 4. Swept-wing model with an additional degree of freedom (`prog4.m`)
 Further development of the aeroelastic formulation through the introduction of a third degree of freedom, using the Rayleigh–Ritz method to obtain the corresponding generalised system matrices.
 
 ## Main features
