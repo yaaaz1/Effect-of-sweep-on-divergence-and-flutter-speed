@@ -1,18 +1,18 @@
 function app_aeroelastic
 % App built from the course programs:
-%   Model 1: prog.m            - straight wing, 2-DoF (frequency and damping vs V, Lambda = 0)
+%   Model 1: prog.m            - straight wing, 2-DoF (V-f, V-g, Lambda = 0)
 %   Model 2: prog2.m / prog3.m - swept wing, 2-DoF (V-f, V-g, Vdiv and Vflu vs Lambda)
-%   Model 3: prog4.m           - swept wing, 3-DoF (2 bending modes + torsion)
+%   Model 3: prog4.m           - swept wing, 3-DoF (V-f, V-g, Vdiv and Vflu vs Lambda)
 
 fig = uifigure('Name', 'Aeroelasticity - straight and swept wing', ...
     'Position', [50 50 1420 840]);
 mainGL = uigridlayout(fig, [1 2]);
 mainGL.ColumnWidth = {330, '1x'};
 
-%% ---------- parameter panel ----------
+%% PARAMETER PANEL
 pan = uipanel(mainGL, 'Title', 'Parameters', 'FontWeight', 'bold');
-cg = uigridlayout(pan, [15 1]);
-cg.RowHeight = {18,26, 18,40, 18,26, 18,26, 18,26, 18,24, 30,30, '1x'};
+cg = uigridlayout(pan, [18 1]);
+cg.RowHeight = {18,26, 18,40, 18,26, 18,26, 18,26, 18,24, 30,30, 18, 26, 220, '1x'};
 cg.RowSpacing = 4;
 
 uilabel(cg, 'Text', 'Registration number');
@@ -38,9 +38,15 @@ chkLeg = uicheckbox(cg, 'Text', 'Show legend', 'Value', false, ...
     'ValueChangedFcn', @(~,~) plotAll());
 uibutton(cg, 'Text', 'Compute', 'FontWeight', 'bold', 'ButtonPushedFcn', @(~,~) runCalc());
 uibutton(cg, 'Text', 'Export', 'ButtonPushedFcn', @(~,~) exportAll());
+
+uilabel(cg, 'Text', 'Speed for frequency and damping table [m/s]');
+edVtab = uieditfield(cg, 'numeric', 'Value', 100, 'Limits', [1 2000], ...
+    'ValueChangedFcn', @(~,~) updateFD());
+tblFD = uitable(cg, 'RowName', {});
+
 tbl = uitable(cg, 'RowName', {});
 
-%% ---------- plots ----------
+%% PLOTS
 tg = uitabgroup(mainGL);
 tab1 = uitab(tg, 'Title', 'Critical speeds');
 g1 = uigridlayout(tab1, [1 1]);
@@ -55,7 +61,7 @@ R = [];   % results of the last computation
 
 runCalc();
 
-%% ================== CALLBACKS ==================
+%% CALLBACKS
     function runCalc()
         reg = strtrim(edReg.Value);
         if numel(reg) < 3 || ~all(isstrprop(reg, 'digit'))
@@ -74,8 +80,13 @@ runCalc();
             Lam = -30 : 5 : 30;
         end
         R = computeModel(model, Lam, P);
+
         tbl.ColumnName = {'Lambda [deg]', 'Vdiv [m/s]', 'Vflu [m/s]'};
-        tbl.Data = [R.Lam(:), round(R.Vdiv(:), 2), round(R.Vflu(:), 2)];
+        if model == 1
+            tbl.Data = [];
+        else
+            tbl.Data = [R.Lam(:), round(R.Vdiv(:), 2), round(R.Vflu(:), 2)];
+        end
         plotAll();
     end
 
@@ -94,6 +105,15 @@ runCalc();
         plotAll();
     end
 
+    function updateFD()
+        if isempty(R), return; end
+        [~, iV] = min(abs(R.Vel - edVtab.Value));
+        [~, iL] = min(abs(R.Lam - sldLam.Value));
+        tblFD.ColumnName = {'Mode', 'f [Hz]', 'Damping ratio [%]'};
+        tblFD.Data = [(1:R.nM)', round(squeeze(R.freq(:, iV, iL)), 3), ...
+                      round(squeeze(R.damp(:, iV, iL)), 3)];
+    end
+
     function plotAll()
         if isempty(R), return; end
         leg = chkLeg.Value;
@@ -102,7 +122,7 @@ runCalc();
         % critical speeds vs sweep angle
         cla(axCrit);
         if R.model == 1
-            title(axCrit, 'Straight wing: prog.m does not compute Vdiv and Vflu (see V-f and V-g tab)');
+            title(axCrit, 'Straight wing: divergence and flutter speeds are not part of prog.m');
             grid(axCrit, 'on');
         else
             plot(axCrit, R.Lam, R.Vdiv, '-bo', 'LineWidth', 1.5); hold(axCrit, 'on');
@@ -137,9 +157,11 @@ runCalc();
         end
         hold(axD, 'off');
         ylim(axD, [-105 105]);
-        title(axD, sprintf('Damping vs speed (Lambda = %g deg)', lamVal));
+        title(axD, sprintf('Damping ratio vs speed (Lambda = %g deg)', lamVal));
         xlabel(axD, 'Speed V [m/s]'); ylabel(axD, 'Damping ratio [%]');
         grid(axD, 'on');
+
+        updateFD();
     end
 
     function exportAll()
@@ -147,12 +169,32 @@ runCalc();
             uialert(fig, 'Press Compute first.', 'Export');
             return
         end
+
+        % critical speeds (not for the straight-wing model)
         fid = fopen('results.txt', 'w');
         fprintf(fid, 'Lambda [deg]\tVdiv [m/s]\tVflu [m/s]\n');
-        for k = 1:numel(R.Lam)
-            fprintf(fid, '%g\t%.2f\t%.2f\n', R.Lam(k), R.Vdiv(k), R.Vflu(k));
+        if R.model ~= 1
+            for k = 1:numel(R.Lam)
+                fprintf(fid, '%g\t%.2f\t%.2f\n', R.Lam(k), R.Vdiv(k), R.Vflu(k));
+            end
         end
         fclose(fid);
+
+        % frequencies and damping ratio of all modes, every speed, at the slider angle
+        [~, iL] = min(abs(R.Lam - sldLam.Value));
+        fid2 = fopen('freq_damp.txt', 'w');
+        fprintf(fid2, 'V [m/s]\t');
+        fprintf(fid2, 'f%d [Hz]\t', 1:R.nM);
+        fprintf(fid2, 'z%d [%%]\t', 1:R.nM);
+        fprintf(fid2, '\n');
+        for iV = 1:numel(R.Vel)
+            fprintf(fid2, '%.2f\t', R.Vel(iV));
+            fprintf(fid2, '%.4f\t', R.freq(:, iV, iL));
+            fprintf(fid2, '%.4f\t', R.damp(:, iV, iL));
+            fprintf(fid2, '\n');
+        end
+        fclose(fid2);
+
         exportgraphics(axCrit, 'critical_speeds.png', 'Resolution', 300);
         exportgraphics(axF, 'freq_vs_speed.png', 'Resolution', 300);
         exportgraphics(axD, 'damping_vs_speed.png', 'Resolution', 300);
@@ -162,7 +204,7 @@ runCalc();
 
 end
 
-%% ================== COMPUTATION (formulas from the programs) ==================
+%% COMPUTATION (formulas from the programs)
 function R = computeModel(model, Lam, P)
 s = 7.5; c = 2; m = 100; rho = 1.225; a = 2*pi;
 Mth = -1.2;     % unsteady pitch-rate term (prog, prog2, prog3, prog4)
@@ -170,7 +212,6 @@ z = 0.01;       % 1% structural damping
 
 xf = (0.400 + 0.015*P.d1) * c;
 xA = xf - c/4;
-e  = xA / c;
 EI = (0.75 + 0.06*P.d3) * 6.0e7;
 GJ = (0.75 + 0.06*P.d2) * 2.0e6;
 
@@ -188,7 +229,7 @@ for iL = 1:nL
     cL = cos(Lambda);
     sL = sin(Lambda);
     s0 = s / cL;
-    aX = xA*sL/s0; 
+    aX = xA*sL/s0;
 
     if model == 3
         %% prog4.m: 3 DoF, phi1 = xi^2, phi2 = xi^3, psi = xi
@@ -286,7 +327,7 @@ R.freq = freq; R.damp = damp;
 R.Vdiv = Vdiv; R.Vflu = Vflu;
 end
 
-%% ================== HELPER FUNCTIONS ==================
+%% HELPER FUNCTIONS
 function [alpha, beta] = rayleigh(A, E, z)
 % proportional damping D = alpha*A + beta*E, with z1 = z2 = z
 om = sort(eig(E, A));
