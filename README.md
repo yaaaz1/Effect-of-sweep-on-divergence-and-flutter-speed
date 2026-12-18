@@ -61,5 +61,14 @@ Further development of the aeroelastic formulation through the introduction of a
 
 The application provides a unified framework for studying the influence of wing sweep and model complexity on aeroelastic stability, allowing the results obtained from different modelling stages to be compared.
 
+## References
+
+- Jan R. Wright, Jonathan E. Cooper. *Introduction to Aircraft Aeroelasticity and Loads*, 2. ed., Wiley, 2015;
+- Scabbia Francesco. *Lectures in Structural Dynamics and Aeroelasticity*, University of Padova, 2026.
+
+## Purpose
+
+The application provides a single framework for studying how wing sweep and model complexity affect aeroelastic stability, and for comparing the results of the different modelling stages.
+
 ---
 <sub>This project was developed as part of the <i>Structural Dynamics and Aeroelasticity</i> course within the Master's Degree programme in Aerospace Engineering at the University of Padova.</sub>
