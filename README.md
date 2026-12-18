@@ -52,5 +52,5 @@ Further development of the aeroelastic formulation through the introduction of a
 
 The application provides a unified framework for studying the influence of wing sweep and model complexity on aeroelastic stability, allowing the results obtained from different modelling stages to be compared.
 
-
-*This project was developed as part of the Structural Dynamics and Aeroelasticity course, within the Aerospace Engineering degree programme at the University of Padova.*
+##
+<sub>This project was developed as part of the <i>Structural Dynamics and Aeroelasticity</i> course within the Master's Degree programme in Aerospace Engineering at the University of Padova.</sub>
