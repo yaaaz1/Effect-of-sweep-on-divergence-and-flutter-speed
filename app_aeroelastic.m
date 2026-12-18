@@ -188,6 +188,7 @@ for iL = 1:nL
     cL = cos(Lambda);
     sL = sin(Lambda);
     s0 = s / cL;
+    aX = xA*sL/s0; 
 
     if model == 3
         %% prog4.m: 3 DoF, phi1 = xi^2, phi2 = xi^3, psi = xi
@@ -237,8 +238,8 @@ for iL = 1:nL
 
         for iV = 1:nV
             V = Vel(iV); q = 0.5*rho*V^2; p = rho*V;
-            C = [p*c*s*a/10, 0;
-                 -p*c^2*s*e*a/8, -p*c^3*s*Mth/24] + alpha*A + beta*E;
+            C = [0.5*p*c*a*s*(1/5 - aX/2 + aX^2/3), 0;
+                 -0.5*p*c*a*s*xA*cL*(1/4 - aX/3), -p*c^3*s*Mth/24] + alpha*A + beta*E;
             Ka = [2*c*a*cL*sL*q*(1/4 - (2*xA*sL)/(3*s0) + (xA^2*sL^2)/(2*s0^2)), ...
                   c*a*cL^2*q*(s0/4 - (2*xA*sL)/3 + (xA^2*sL^2)/(2*s0));
                  -2*c*a*xA*cL^2*sL*q*(1/3 - (xA*sL)/(2*s0)), ...
