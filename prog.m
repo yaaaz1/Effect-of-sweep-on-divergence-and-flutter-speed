@@ -77,9 +77,9 @@ for iV = 1 : nV
                  -(c^2 * s * e * a) / 8, -(c^3 * s * Mthetadot) / 24] ...
             + alpha * A + beta * E;
 
-    % Aerodynamic stiffness (book eq. 7.42-7.44, Lambda = 0) + structural
-    K_aero = q * [c * a / 2, c * a * s / 4; ...
-                  -2 * c * a * xA / 3, -c * a * xA * s / 3];
+    % Aerodynamic stiffness (book eq. 7.42-7.44, Lambda = 0): bending gives no incidence change
+    K_aero = q * [0, c * a * s / 4; ...
+                  0, -c * a * xA * s / 3];
     K_eff = K_aero + E;
 
     % State-space matrix (4x4) and eigenvalues sorted by |Im|
