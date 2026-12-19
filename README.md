@@ -1,8 +1,13 @@
 # Effect of Sweep on Divergence and Flutter Speed
 
+## Overview
+
+This repository contains a MATLAB application that integrates four programmes, developed to investigate progressively the aeroelastic behaviour of straight and swept wings.
+
+The analysis starts from a standard 2-DOF straight-wing model, with heave and pitch as the two degrees of freedom. The model is then extended to swept-wing configurations over a range of sweep angles, covering backward-swept, unswept and forward-swept wings. Subsequent stages introduce flutter and divergence analyses and an additional degree of freedom, defined by a second assumed bending shape, which extends the formulation to a 3-DOF model.
+
 ## Table of Contents
 
-- [Overview](#overview)
 - [Repository Structure](#repository-structure)
   - [1. 2-DOF straight-wing model](#1-2-dof-straight-wing-model-progm)
   - [2. 2-DOF swept-wing model](#2-2-dof-swept-wing-model-prog2m)
@@ -22,11 +27,6 @@
 - [License](#license)
 - [Author](#author)
 
-## Overview
-
-This repository contains a MATLAB application that integrates four programmes, developed to investigate progressively the aeroelastic behaviour of straight and swept wings.
-
-The analysis starts from a standard 2-DOF straight-wing model, with heave and pitch as the two degrees of freedom. The model is then extended to swept-wing configurations over a range of sweep angles, covering backward-swept, unswept and forward-swept wings. Subsequent stages introduce flutter and divergence analyses and an additional degree of freedom, defined by a second assumed bending shape, which extends the formulation to a 3-DOF model.
 
 ## Repository Structure
 
