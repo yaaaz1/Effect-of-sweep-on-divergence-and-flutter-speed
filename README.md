@@ -6,57 +6,7 @@ This repository contains a MATLAB application that integrates four programmes, d
 
 The analysis starts from a standard 2-DOF straight-wing model, with heave and pitch as the two degrees of freedom. The model is then extended to swept-wing configurations over a range of sweep angles, covering backward-swept, unswept and forward-swept wings. Subsequent stages introduce flutter and divergence analyses and an additional degree of freedom, defined by a second assumed bending shape, which extends the formulation to a 3-DOF model.
 
-## Table of Contents
-
-- [Repository Structure](#repository-structure)
-  - [1. 2-DOF straight-wing model](#1-2-dof-straight-wing-model-progm)
-  - [2. 2-DOF swept-wing model](#2-2-dof-swept-wing-model-prog2m)
-  - [3. Swept-wing flutter and divergence analysis](#3-swept-wing-flutter-and-divergence-analysis-prog3m)
-  - [4. Swept-wing model with an additional degree of freedom](#4-swept-wing-model-with-an-additional-degree-of-freedom-prog4m)
-- [Main Features](#main-features)
-- [Requirements](#requirements)
-- [Getting Started](#getting-started)
-- [Input Parameters](#input-parameters)
-- [Outputs](#outputs)
-- [Example](#example)
-- [Notation](#notation)
-- [Assumptions](#assumptions)
-- [Limitations](#limitations)
-- [Purpose](#purpose)
-- [References](#references)
-- [License](#license)
-- [Author](#author)
-
-
-## Repository Structure
-
-The application brings together the following four analysis stages.
-
-### 1. 2-DOF straight-wing model (`prog.m`)
-
-Baseline bending–torsion model with two degrees of freedom:
-- **Heave** (bending displacement), described by one assumed bending shape;
-- **Pitch** (torsional rotation), described by one assumed torsional shape.
-
-The aeroelastic behaviour is evaluated over a range of airspeeds by tracking the damping ratio and the linear frequency of each mode. Divergence and flutter speeds are not part of this stage.
-
-### 2. 2-DOF swept-wing model (`prog2.m`)
-
-Extension of the baseline formulation to swept wings, accounting for the effect of the sweep angle on the aeroelastic system. As a consistency check, setting the sweep angle to zero recovers the response of the straight-wing model.
-
-### 3. Swept-wing flutter and divergence analysis (`prog3.m`)
-
-Stability analysis of the swept-wing model, determining the critical flutter and divergence speeds as functions of the sweep angle.
-
-### 4. Swept-wing model with an additional degree of freedom (`prog4.m`)
-
-Extension of the formulation to a third degree of freedom, introduced through a second assumed bending shape. The generalised system matrices are obtained with the Rayleigh–Ritz method.
-
-**Other files:**
-- `app_aeroelastic.m`: graphical application that combines the three models (straight 2-DOF, swept 2-DOF, swept 3-DOF) and produces the plots and exported files.
-
-## Main Features
-
+**Main features**
 - Progressive development from straight-wing to swept-wing configurations
 - Aeroelastic modelling based on bending–torsion coupling
 - Analysis of forward-swept and backward-swept configurations
@@ -65,57 +15,78 @@ Extension of the formulation to a third degree of freedom, introduced through a 
 - Extension of the 2-DOF formulation to a 3-DOF model
 - MATLAB implementation with visualisation of results
 
-## Requirements
+**Purpose:** the application provides a unified framework for studying how wing sweep and model complexity affect aeroelastic stability, and for comparing results across the different modelling stages.
 
-- MATLAB R2024b or later
-- No Toolboxes required
+## Table of Contents
 
-## Getting Started
+* [Getting started](#getting-started)
+* [Numerical methodology](#numerical-methodology)
+   * [Equations of motion](#equations-of-motion)
+   * [Span definitions and matrices](#span-definitions-and-matrices)
+   * [Aerodynamic damping and stiffness](#aerodynamic-damping-and-stiffness)
+   * [Rayleigh damping](#rayleigh-damping)
+   * [Divergence and flutter criteria](#divergence-and-flutter-criteria)
+   * [Eigenvalue solution](#eigenvalue-solution)
+   * [Notation](#notation)
+   * [Assumptions and limitations](#assumptions-and-limitations)
+* [Verification and examples](#verification-and-examples)
+   * [Analytical divergence check](#analytical-divergence-check)
+   * [Straight and swept consistency](#straight-and-swept-consistency)
+   * [Divergence trend with sweep](#divergence-trend-with-sweep)
+   * [Flutter trend with sweep](#flutter-trend-with-sweep)
+* [Repository structure](#repository-structure)
+* [References](#references)
+* [License](#license)
 
+## Getting started
+
+**Requirements**
+- MATLAB R2024b or later 
+- Toolboxes: none
+
+**How to run**
 1. Download or clone the repository.
 2. Open MATLAB and navigate to the repository folder.
 3. Type `app_aeroelastic` in the Command Window.
 4. Select the model: straight wing 2-DOF, swept wing 2-DOF or swept wing 3-DOF.
-5. Set the input parameters (see [Input Parameters](#input-parameters)) and press **Compute**.
+5. Set the input parameters and press **Compute**.
 
-## Input Parameters
-
-Inputs set in the application:
+**Input parameters**
 
 | Parameter | Symbol | Unit | Default | Description |
 |---|---|---|---|---|
 | Registration number | – | – | 2211346 | Last three digits set the structural parameters (see below) |
 | Model | – | – | Swept 2-DOF | Straight 2-DOF, swept 2-DOF or swept 3-DOF |
-| Maximum speed | V_max | m/s | 500 | Upper limit of the speed range |
-| Speed step | ΔV | m/s | 0.2 | Speed increment |
-| Sweep angle | Λ | deg | 0 | From −30° to +30° in 5° steps; used for the V-f and V-g plots (disabled for the straight-wing model) |
-| Speed for table | V | m/s | 100 | Speed at which the frequency and damping table is shown |
+| Maximum speed | $V_{\max}$ | m/s | 500 | Upper limit of the speed range |
+| Speed step | $\Delta V$ | m/s | 0.2 | Speed increment |
+| Sweep angle | $\Lambda$ | deg | 0 | From −30° to +30° in 5° steps; used for the V-f and V-g plots (disabled for the straight-wing model) |
+| Speed for table | $V$ | m/s | 100 | Speed at which the frequency and damping table is shown |
 
-Fixed parameters:
+**Fixed parameters**:
 
 | Parameter | Symbol | Value | Description |
 |---|---|---|---|
-| Projected semi-span | s | 7.5 m | Span used for aerodynamic integration |
-| Chord | c | 2 m | Constant chord |
-| Mass per unit span | m | 100 kg/m | Structural mass |
-| Air density | ρ | 1.225 kg/m³ | Standard sea-level value |
-| Lift-curve slope | a | 2π | Two-dimensional thin-airfoil value |
-| Unsteady pitch-rate term | M_θ̇ | −1.2 | Held constant |
-| Structural damping ratio | ζ | 1 % | Rayleigh damping, same for both modes |
+| Projected semi-span | $s$ | 7.5 m | Span used for aerodynamic integration |
+| Chord | $c$ | 2 m | Constant chord |
+| Mass per unit span | $m$ | 100 kg/m | Structural mass |
+| Air density | $\rho$ | 1.225 kg/m³ | Standard sea-level value |
+| Lift-curve slope | $a$ | $2\pi$ | Two-dimensional thin-airfoil value |
+| Unsteady pitch-rate term | $M_{\dot\theta}$ | −1.2 | Held constant |
+| Structural damping ratio | $\zeta$ | 1 % | Rayleigh damping, same for both modes |
 
-Parameters set by the registration number, with d1, d2, d3 the last, second-last and third-last digits:
-- Elastic-axis position: x_f = (0.400 + 0.015·d1)·c
-- Bending stiffness: EI = (0.75 + 0.06·d3)·6.0×10⁷
-- Torsional stiffness: GJ = (0.75 + 0.06·d2)·2.0×10⁶
+Parameters set by the registration number, with $d_1$, $d_2$, $d_3$ the last, second-last and third-last digits:
 
-## Outputs
+$$
+x_f = (0.400 + 0.015\,d_1)\,c \qquad
+EI = (0.75 + 0.06\,d_3)\cdot 6.0\times10^{7} \qquad
+GJ = (0.75 + 0.06\,d_2)\cdot 2.0\times10^{6}
+$$
+
+**Outputs**
 
 The application shows the results in the window:
-
 - **Critical speeds tab:** divergence and flutter speeds against sweep angle (not available for the straight-wing model).
-- **V-f and V-g tab:**
-  - frequency against airspeed for each mode at the selected sweep angle;
-  - damping ratio against airspeed for each mode, with the divergence speed (dashed line) and the flutter point (circle) marked when present.
+- **V-f and V-g tab:** frequency and damping ratio against airspeed for each mode at the selected sweep angle, with the divergence speed (dashed line) and the flutter point (circle) marked when present.
 - **Tables:** divergence and flutter speeds for all sweep angles, and frequencies and damping ratios of all modes at the speed chosen in the input.
 
 **Export** saves the following files in the working folder:
@@ -123,54 +94,190 @@ The application shows the results in the window:
 - `freq_damp.txt`: frequencies and damping ratios of all modes against speed, at the selected sweep angle;
 - `critical_speeds.png`, `freq_vs_speed.png`, `damping_vs_speed.png`: the three plots, at 300 dpi.
 
-## Example
+## Numerical methodology
 
-Reference case: registration number 2211346 (d1 = 6, d2 = 4, d3 = 3), swept 2-DOF model, sweep angle 0°.
+The repository contains four stages:
 
-Expected divergence speed from the analytical formula (eq. 7.45): about 169 m/s. The application should give a value close to this at Λ = 0.
+1. **2-DOF straight-wing model (`prog.m`):** baseline bending–torsion model with heave (one assumed bending shape) and pitch (one assumed torsional shape). Damping and frequency are evaluated against airspeed; divergence and flutter are not part of this stage.
+2. **2-DOF swept-wing model (`prog2.m`):** extension to swept wings, accounting for the sweep angle. Setting the sweep angle to zero recovers the straight-wing response.
+3. **Swept-wing flutter and divergence analysis (`prog3.m`):** determines the critical flutter and divergence speeds as functions of the sweep angle.
+4. **Swept-wing model with a third degree of freedom (`prog4.m`):** a second assumed bending shape gives a 3-DOF model; the generalised matrices are obtained with the Rayleigh–Ritz method.
 
-## Notation
+The graphical application `app_aeroelastic.m` combines the three models (straight 2-DOF, swept 2-DOF, swept 3-DOF).
+
+### Equations of motion
+
+The equations of motion are
+
+$$
+\mathbf{A}\,\ddot{\mathbf{q}} + \mathbf{C}\,\dot{\mathbf{q}} + \mathbf{K}\,\mathbf{q} = \mathbf{0},
+\qquad
+\mathbf{C} = \mathbf{C}_{\text{aero}} + \alpha\,\mathbf{A} + \beta\,\mathbf{E},
+\qquad
+\mathbf{K} = \mathbf{K}_{\text{aero}} + \mathbf{E}
+$$
+
+where $\mathbf{q}$ collects the generalised coordinates (heave and pitch for the 2-DOF models).
+
+### Span definitions and matrices
+
+$$
+s_0 = \frac{s}{\cos\Lambda}, \qquad
+a_X = \frac{x_A \sin\Lambda}{s_0}
+$$
+
+Here $x_A$ is the distance between the elastic axis and the aerodynamic centre. Structural matrices for the 2-DOF models, on the structural span $s_0$:
+
+$$
+\mathbf{A} =
+\begin{bmatrix}
+\dfrac{m s_0 c}{5} & \dfrac{m s_0}{4}\left(\dfrac{c^2}{2} - c\,x_f\right) \\[10pt]
+\text{sym.} & \dfrac{m s_0}{3}\left(\dfrac{c^3}{3} - c^2 x_f + x_f^2 c\right)
+\end{bmatrix},
+\qquad
+\mathbf{E} =
+\begin{bmatrix}
+\dfrac{4EI}{s_0^3} & 0 \\[8pt]
+0 & \dfrac{GJ}{s_0}
+\end{bmatrix}
+$$
+
+### Aerodynamic damping and stiffness
+
+Aerodynamic damping for the 2-DOF models, with $p = \rho V$:
+
+$$
+\mathbf{C}_{\text{aero}} =
+\begin{bmatrix}
+\dfrac{1}{2} p\,c\,a\,s\left(\dfrac{1}{5} - \dfrac{a_X}{2} + \dfrac{a_X^2}{3}\right) & 0 \\[10pt]
+-\dfrac{1}{2} p\,c\,a\,s\,x_A\cos\Lambda\left(\dfrac{1}{4} - \dfrac{a_X}{3}\right) & -\dfrac{p\,c^3 s\,M_{\dot\theta}}{24}
+\end{bmatrix}
+$$
+
+At $\Lambda = 0$ this reduces to the unswept form (eq. 10.14 of the reference book).
+
+Aerodynamic stiffness, with $q = \tfrac{1}{2}\rho V^2$:
+
+$$
+\mathbf{K}_{\text{aero}} =
+\begin{bmatrix}
+2ca\cos\Lambda\sin\Lambda\,q\left(\dfrac{1}{4} - \dfrac{2x_A\sin\Lambda}{3s_0} + \dfrac{x_A^2\sin^2\Lambda}{2s_0^2}\right) &
+ca\cos^2\Lambda\,q\left(\dfrac{s_0}{4} - \dfrac{2x_A\sin\Lambda}{3} + \dfrac{x_A^2\sin^2\Lambda}{2s_0}\right) \\[12pt]
+-2ca\,x_A\cos^2\Lambda\sin\Lambda\,q\left(\dfrac{1}{3} - \dfrac{x_A\sin\Lambda}{2s_0}\right) &
+-ca\,x_A\cos^3\Lambda\,q\left(\dfrac{s_0}{3} - \dfrac{x_A\sin\Lambda}{2}\right)
+\end{bmatrix}
+$$
+
+For $\Lambda = 0$ the straight-wing stiffness is
+
+$$
+\mathbf{K}_{\text{aero}} = q\,c\,a\,s
+\begin{bmatrix}
+0 & \dfrac{1}{4} \\[6pt]
+0 & -\dfrac{x_A}{3}
+\end{bmatrix}
+$$
+
+### Rayleigh damping
+
+For two modes with frequencies $\omega_1$, $\omega_2$ and equal damping ratio $\zeta$:
+
+$$
+\alpha = \frac{2\zeta\,\omega_1\omega_2}{\omega_1 + \omega_2}, \qquad
+\beta = \frac{2\zeta}{\omega_1 + \omega_2}
+$$
+
+### Divergence and flutter criteria
+
+- **Divergence:** first airspeed at which $\det\mathbf{K}$ changes sign. For the straight wing the divergence dynamic pressure is
+
+$$
+q_{\text{div}} = \frac{3\,GJ}{c\,s^2\,a\,x_A}, \qquad V_{\text{div}} = \sqrt{\frac{2 q_{\text{div}}}{\rho}}
+$$
+
+- **Flutter:** first airspeed at which an oscillatory mode (frequency above 0.1 Hz) reaches zero damping. It is accepted only if $V_{\text{flu}} < V_{\text{div}}$.
+
+### Eigenvalue solution
+
+Frequency and damping are obtained from the eigenvalues $\lambda$ of the first-order system:
+
+$$
+f = \frac{|\operatorname{Im}\lambda|}{2\pi}, \qquad
+\zeta_{\%} = -100\,\frac{\operatorname{Re}\lambda}{|\lambda|}
+$$
+
+Modes are tracked from one speed to the next by matching the nearest frequency.
+
+### Notation
 
 | Symbol | Meaning |
 |---|---|
-| *h* | Heave (bending) displacement |
-| *θ* | Pitch (torsional) rotation |
-| *V* | Airspeed |
-| *ζ* | Damping ratio |
-| *f* | Linear frequency |
-| Λ | Sweep angle |
-| *s* | Projected (aerodynamic) span, 7.5 m |
-| *s*₀ | Structural span, *s* / cos Λ |
-| *c* | Chord |
-| *a* | Lift-curve slope |
-| *x_A* | Distance between the elastic axis and the aerodynamic centre |
-| *x_f* | Elastic-axis position from the leading edge |
-| *EI*, *GJ* | Bending and torsional stiffness |
-| *m* | Mass per unit span |
-| M_θ̇ | Unsteady pitch-rate term, held at −1.2 |
+| $h$ | Heave (bending) displacement |
+| $\theta$ | Pitch (torsional) rotation |
+| $V$ | Airspeed |
+| $\zeta$ | Damping ratio |
+| $f$ | Linear frequency |
+| $\Lambda$ | Sweep angle |
+| $s$ | Projected (aerodynamic) span, 7.5 m |
+| $s_0$ | Structural span, $s/\cos\Lambda$ |
+| $c$ | Chord |
+| $a$ | Lift-curve slope |
+| $x_A$ | Distance between the elastic axis and the aerodynamic centre |
+| $x_f$ | Elastic-axis position from the leading edge |
+| $EI$, $GJ$ | Bending and torsional stiffness |
+| $m$ | Mass per unit span |
+| $M_{\dot\theta}$ | Unsteady pitch-rate term, held at −1.2 |
 
-## Assumptions
+### Assumptions and limitations
 
+**Assumptions**
 - **Strip theory:** aerodynamic loads are computed per unit span.
-- **Span definitions:** aerodynamic integrals are taken over the projected span *s*; the structural model uses the structural span *s*₀ = *s* / cos Λ.
-- **Aerodynamic damping, straight wing:** the unswept aerodynamic damping from the reference text (eq. 10.14).
-- **Aerodynamic damping, swept wing:** the sweep-dependent damping used for the swept models is an extension of this work. It is not taken from the reference text, and it is not verified against experiments.
-- **Wake effects:** M_θ̇ = −1.2 is held constant, so wake effects are neglected.
+- **Span definitions:** aerodynamic integrals are taken over the projected span $s$; the structural model uses $s_0 = s/\cos\Lambda$.
+- **Aerodynamic damping, straight wing:** the unswept form from the reference text (eq. 10.14).
+- **Aerodynamic damping, swept wing:** the sweep-dependent damping is an extension of this work. It is not taken from the reference text and is not verified against experiments.
+- **Wake effects:** $M_{\dot\theta} = -1.2$ is held constant, so wake effects are neglected.
 - **Structural damping:** 1 % in both modes (Rayleigh damping).
-- **Divergence:** first airspeed at which the stiffness determinant changes sign.
-- **Flutter:** first airspeed at which an oscillatory mode (frequency above 0.1 Hz) reaches zero damping, accepted only below the divergence speed.
 
-## Limitations
-
+**Limitations**
 - Linear aeroelastic model: results are not valid for large amplitudes or nonlinear flutter.
 - Strip theory neglects three-dimensional aerodynamic effects along the span.
-- Only the modes described in the Repository Structure section are included; other modes are not modelled.
-- The swept-wing damping term is an extension of this work. Flutter results with sweep should be read with this in mind.
-- Results were checked analytically for the divergence speed at Λ = 0; the full application has not been validated against experimental data.
+- Only the modes of the models described above are included.
+- Flutter results with sweep depend on the extension above and should be read with this in mind.
 
-## Purpose
+## Verification and examples
 
-The application provides a unified framework for studying how wing sweep and model complexity affect aeroelastic stability, and for comparing results across the different modelling stages.
+Reference case: registration number 2211346 ($d_1 = 6$, $d_2 = 4$, $d_3 = 3$).
+
+### Analytical divergence check
+
+At $\Lambda = 0$, the analytical divergence speed from the formula above is about $V_{\text{div}} \approx 169$ m/s. The application should give a value close to this. [TODO: add the MATLAB result to confirm the installation.]
+
+### Straight and swept consistency
+
+At $\Lambda = 0$, the straight-wing model and the swept 2-DOF model should give the same frequencies and damping ratios. [To be checked in MATLAB.]
+
+### Divergence trend with sweep
+
+A Python check of the 2-DOF formulation gives the following divergence speeds (divergence does not depend on the damping term):
+
+| $\Lambda$ | −30° | −15° | 0° | +15° | +30° |
+|---|---|---|---|---|---|
+| $V_{\text{div}}$ [m/s] | 164.9 | 165.0 | 169.0 | 179.4 | 201.8 |
+
+Divergence increases with backward sweep. [To be confirmed in MATLAB.]
+
+### Flutter trend with sweep
+
+The 2-DOF Python check finds flutter only at $\Lambda = \pm 30^\circ$ (about 55–62 m/s, depending on the damping form) and none at −15°, 0° and +15°. The trend from the reference literature is not reproduced by this check, and the 3-DOF flutter results have not been verified in MATLAB.
+
+## Repository structure
+
+- `app_aeroelastic.m`: graphical application combining all the programmes.
+- `prog.m`: 2-DOF straight-wing model.
+- `prog2.m`: 2-DOF swept-wing model.
+- `prog3.m`: swept-wing flutter and divergence analysis.
+- `prog4.m`: swept-wing model with a third degree of freedom.
+- `README.md`: this file.
 
 ## References
 
