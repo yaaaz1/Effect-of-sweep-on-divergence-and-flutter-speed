@@ -41,7 +41,7 @@ The analysis starts from a standard 2-DOF straight-wing model, with heave and pi
 ## Getting started
 
 **Requirements**
-- MATLAB R2024b or later 
+- MATLAB R2024b or later
 - Toolboxes: none
 
 **How to run**
@@ -77,9 +77,9 @@ The analysis starts from a standard 2-DOF straight-wing model, with heave and pi
 Parameters set by the registration number, with $d_1$, $d_2$, $d_3$ the last, second-last and third-last digits:
 
 $$
-x_f = (0.400 + 0.015\,d_1)\,c \qquad
-EI = (0.75 + 0.06\,d_3)\cdot 6.0\times10^{7} \qquad
-GJ = (0.75 + 0.06\,d_2)\cdot 2.0\times10^{6}
+x_f = (0.400 + 0.015 d_1) c \qquad
+EI = (0.75 + 0.06 d_3)\cdot 6.0\times10^{7} \qquad
+GJ = (0.75 + 0.06 d_2)\cdot 2.0\times10^{6}
 $$
 
 **Outputs**
@@ -110,9 +110,9 @@ The graphical application `app_aeroelastic.m` combines the three models (straigh
 The equations of motion are
 
 $$
-\mathbf{A}\,\ddot{\mathbf{q}} + \mathbf{C}\,\dot{\mathbf{q}} + \mathbf{K}\,\mathbf{q} = \mathbf{0},
+\mathbf{A} \ddot{\mathbf{q}} + \mathbf{C} \dot{\mathbf{q}} + \mathbf{K} \mathbf{q} = \mathbf{0},
 \qquad
-\mathbf{C} = \mathbf{C}_{\text{aero}} + \alpha\,\mathbf{A} + \beta\,\mathbf{E},
+\mathbf{C} = \mathbf{C}_{\text{aero}} + \alpha \mathbf{A} + \beta \mathbf{E},
 \qquad
 \mathbf{K} = \mathbf{K}_{\text{aero}} + \mathbf{E}
 $$
@@ -131,13 +131,13 @@ Here $x_A$ is the distance between the elastic axis and the aerodynamic centre. 
 $$
 \mathbf{A} =
 \begin{bmatrix}
-\dfrac{m s_0 c}{5} & \dfrac{m s_0}{4}\left(\dfrac{c^2}{2} - c\,x_f\right) \\[10pt]
+\dfrac{m s_0 c}{5} & \dfrac{m s_0}{4}\left(\dfrac{c^2}{2} - c x_f\right) \\
 \text{sym.} & \dfrac{m s_0}{3}\left(\dfrac{c^3}{3} - c^2 x_f + x_f^2 c\right)
 \end{bmatrix},
 \qquad
 \mathbf{E} =
 \begin{bmatrix}
-\dfrac{4EI}{s_0^3} & 0 \\[8pt]
+\dfrac{4EI}{s_0^3} & 0 \\
 0 & \dfrac{GJ}{s_0}
 \end{bmatrix}
 $$
@@ -149,8 +149,8 @@ Aerodynamic damping for the 2-DOF models, with $p = \rho V$:
 $$
 \mathbf{C}_{\text{aero}} =
 \begin{bmatrix}
-\dfrac{1}{2} p\,c\,a\,s\left(\dfrac{1}{5} - \dfrac{a_X}{2} + \dfrac{a_X^2}{3}\right) & 0 \\[10pt]
--\dfrac{1}{2} p\,c\,a\,s\,x_A\cos\Lambda\left(\dfrac{1}{4} - \dfrac{a_X}{3}\right) & -\dfrac{p\,c^3 s\,M_{\dot\theta}}{24}
+\dfrac{1}{2} p c a s\left(\dfrac{1}{5} - \dfrac{a_X}{2} + \dfrac{a_X^2}{3}\right) & 0 \\
+-\dfrac{1}{2} p c a s x_A\cos\Lambda\left(\dfrac{1}{4} - \dfrac{a_X}{3}\right) & -\dfrac{p c^3 s M_{\dot\theta}}{24}
 \end{bmatrix}
 $$
 
@@ -161,19 +161,19 @@ Aerodynamic stiffness, with $q = \tfrac{1}{2}\rho V^2$:
 $$
 \mathbf{K}_{\text{aero}} =
 \begin{bmatrix}
-2ca\cos\Lambda\sin\Lambda\,q\left(\dfrac{1}{4} - \dfrac{2x_A\sin\Lambda}{3s_0} + \dfrac{x_A^2\sin^2\Lambda}{2s_0^2}\right) &
-ca\cos^2\Lambda\,q\left(\dfrac{s_0}{4} - \dfrac{2x_A\sin\Lambda}{3} + \dfrac{x_A^2\sin^2\Lambda}{2s_0}\right) \\[12pt]
--2ca\,x_A\cos^2\Lambda\sin\Lambda\,q\left(\dfrac{1}{3} - \dfrac{x_A\sin\Lambda}{2s_0}\right) &
--ca\,x_A\cos^3\Lambda\,q\left(\dfrac{s_0}{3} - \dfrac{x_A\sin\Lambda}{2}\right)
+2ca\cos\Lambda\sin\Lambda q\left(\dfrac{1}{4} - \dfrac{2x_A\sin\Lambda}{3s_0} + \dfrac{x_A^2\sin^2\Lambda}{2s_0^2}\right) &
+ca\cos^2\Lambda q\left(\dfrac{s_0}{4} - \dfrac{2x_A\sin\Lambda}{3} + \dfrac{x_A^2\sin^2\Lambda}{2s_0}\right) \\
+-2ca x_A\cos^2\Lambda\sin\Lambda q\left(\dfrac{1}{3} - \dfrac{x_A\sin\Lambda}{2s_0}\right) &
+-ca x_A\cos^3\Lambda q\left(\dfrac{s_0}{3} - \dfrac{x_A\sin\Lambda}{2}\right)
 \end{bmatrix}
 $$
 
 For $\Lambda = 0$ the straight-wing stiffness is
 
 $$
-\mathbf{K}_{\text{aero}} = q\,c\,a\,s
+\mathbf{K}_{\text{aero}} = q c a s
 \begin{bmatrix}
-0 & \dfrac{1}{4} \\[6pt]
+0 & \dfrac{1}{4} \\
 0 & -\dfrac{x_A}{3}
 \end{bmatrix}
 $$
@@ -183,7 +183,7 @@ $$
 For two modes with frequencies $\omega_1$, $\omega_2$ and equal damping ratio $\zeta$:
 
 $$
-\alpha = \frac{2\zeta\,\omega_1\omega_2}{\omega_1 + \omega_2}, \qquad
+\alpha = \frac{2\zeta \omega_1\omega_2}{\omega_1 + \omega_2}, \qquad
 \beta = \frac{2\zeta}{\omega_1 + \omega_2}
 $$
 
@@ -192,7 +192,7 @@ $$
 - **Divergence:** first airspeed at which $\det\mathbf{K}$ changes sign. For the straight wing the divergence dynamic pressure is
 
 $$
-q_{\text{div}} = \frac{3\,GJ}{c\,s^2\,a\,x_A}, \qquad V_{\text{div}} = \sqrt{\frac{2 q_{\text{div}}}{\rho}}
+q_{\text{div}} = \frac{3 GJ}{c s^2 a x_A}, \qquad V_{\text{div}} = \sqrt{\frac{2 q_{\text{div}}}{\rho}}
 $$
 
 - **Flutter:** first airspeed at which an oscillatory mode (frequency above 0.1 Hz) reaches zero damping. It is accepted only if $V_{\text{flu}} < V_{\text{div}}$.
@@ -203,7 +203,7 @@ Frequency and damping are obtained from the eigenvalues $\lambda$ of the first-o
 
 $$
 f = \frac{|\operatorname{Im}\lambda|}{2\pi}, \qquad
-\zeta_{\%} = -100\,\frac{\operatorname{Re}\lambda}{|\lambda|}
+\zeta_{\%} = -100 \frac{\operatorname{Re}\lambda}{|\lambda|}
 $$
 
 Modes are tracked from one speed to the next by matching the nearest frequency.
