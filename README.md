@@ -258,15 +258,23 @@ At $\Lambda = 0$, the analytical divergence speed from the formula above is abou
 
 At $\Lambda = 0$, the straight-wing model and the swept 2-DOF model should give the same frequencies and damping ratios. 
 
-### Divergence and flutter trends with sweep
+### Divergence and flutter trends with sweep (swept 2-DOF model)
 
-The table reports the divergence and flutter speeds for each sweep angle from −30° to +30°, taken from the `results.txt` file produced by the application. Divergence is expected to increase with backward sweep. 
+The table reports the divergence and flutter speeds of the swept 2-DOF model for each sweep angle from −30° to +30°, taken from the `results.txt` file produced by the application with that model selected. Divergence is expected to increase with backward sweep. 
 
 | Λ | −30° | −25° | −20° | −15° | −10° | −5° | 0° | 5° | 10° | 15° | 20° | 25° | 30° |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | $V_{\text{div}}$ [m/s] | | | | | | | | | | | | | |
 | $V_{\text{flu}}$ [m/s] | | | | | | | | | | | | | |
 
+### Divergence and flutter trends with sweep (swept 3-DOF model)
+
+The table reports the divergence and flutter speeds of the swept 3-DOF model for each sweep angle from −30° to +30°, taken from the `results.txt` file produced by the application with that model selected. 
+
+| Λ | −30° | −25° | −20° | −15° | −10° | −5° | 0° | 5° | 10° | 15° | 20° | 25° | 30° |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $V_{\text{div}}$ [m/s] | | | | | | | | | | | | | |
+| $V_{\text{flu}}$ [m/s] | | | | | | | | | | | | | |
 ## Repository structure
 
 - `app_aeroelastic.m`: graphical application combining all the programmes.
