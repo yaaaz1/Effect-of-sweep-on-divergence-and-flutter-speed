@@ -72,7 +72,7 @@ The analysis starts from a standard 2-DOF straight-wing model, with heave and pi
 | Air density | $\rho$ | 1.225 kg/m³ | Standard sea-level value |
 | Lift-curve slope | $a$ | $2\pi$ | Two-dimensional thin-airfoil value |
 | Unsteady pitch-rate term | $M_{\dot\theta}$ | −1.2 | Held constant |
-| Structural damping ratio | $\zeta$ | 1 % | Rayleigh damping, same for both modes |
+| Structural damping ratio | $\zeta$ | 1% | Rayleigh damping, same for both modes |
 
 Parameters set by the registration number, with $d_1$, $d_2$, $d_3$ the last, second-last and third-last digits:
 
@@ -129,10 +129,10 @@ $$
 Here $x_A$ is the distance between the elastic axis and the aerodynamic centre. Structural matrices for the 2-DOF models, on the structural span $s_0$:
 
 $$
-\mathbf{A} =
+\mathbf{A} = m \cdot
 \begin{bmatrix}
-\dfrac{m s_0 c}{5} & \dfrac{m s_0}{4}\left(\dfrac{c^2}{2} - c x_f\right) \\
-\text{sym.} & \dfrac{m s_0}{3}\left(\dfrac{c^3}{3} - c^2 x_f + x_f^2 c\right)
+\dfrac{s_0 c}{5} & \dfrac{s_0}{4}\left(\dfrac{c^2}{2} - c x_f\right) \\
+\dfrac{s_0}{4}\left(\dfrac{c^2}{2} - c x_f\right) & \dfrac{s_0}{3}\left(\dfrac{c^3}{3} - c^2 x_f + x_f^2 c\right)
 \end{bmatrix},
 \qquad
 \mathbf{E} =
@@ -202,8 +202,10 @@ $$
 Frequency and damping are obtained from the eigenvalues $\lambda$ of the first-order system:
 
 $$
-f = \frac{|\operatorname{Im}\lambda|}{2\pi}, \qquad
-\zeta_{\%} = -100 \frac{\operatorname{Re}\lambda}{|\lambda|}
+f = \frac{|\mathrm{Im}(\lambda)|}{2\pi}
+$$
+$$
+\zeta_{\text{\\%}} = -100 \frac{\mathrm{Re}(\lambda)}{|\lambda|}
 $$
 
 Modes are tracked from one speed to the next by matching the nearest frequency.
@@ -236,7 +238,7 @@ Modes are tracked from one speed to the next by matching the nearest frequency.
 - **Aerodynamic damping, straight wing:** the unswept form from the reference text (eq. 10.14).
 - **Aerodynamic damping, swept wing:** the sweep-dependent damping is an extension of this work. It is not taken from the reference text and is not verified against experiments.
 - **Wake effects:** $M_{\dot\theta} = -1.2$ is held constant, so wake effects are neglected.
-- **Structural damping:** 1 % in both modes (Rayleigh damping).
+- **Structural damping:** 1% in both modes (Rayleigh damping).
 
 **Limitations**
 - Linear aeroelastic model: results are not valid for large amplitudes or nonlinear flutter.
@@ -250,11 +252,11 @@ Reference case: registration number 2211346 ($d_1 = 6$, $d_2 = 4$, $d_3 = 3$).
 
 ### Analytical divergence check
 
-At $\Lambda = 0$, the analytical divergence speed from the formula above is about $V_{\text{div}} \approx 169$ m/s. The application should give a value close to this. [TODO: add the MATLAB result to confirm the installation.]
+At $\Lambda = 0$, the analytical divergence speed from the formula above is about $V_{\text{div}} \approx 169$ m/s. The application should give a value close to this.
 
 ### Straight and swept consistency
 
-At $\Lambda = 0$, the straight-wing model and the swept 2-DOF model should give the same frequencies and damping ratios. [To be checked in MATLAB.]
+At $\Lambda = 0$, the straight-wing model and the swept 2-DOF model should give the same frequencies and damping ratios. 
 
 ### Divergence trend with sweep
 
@@ -264,7 +266,7 @@ A Python check of the 2-DOF formulation gives the following divergence speeds (d
 |---|---|---|---|---|---|
 | $V_{\text{div}}$ [m/s] | 164.9 | 165.0 | 169.0 | 179.4 | 201.8 |
 
-Divergence increases with backward sweep. [To be confirmed in MATLAB.]
+Divergence increases with backward sweep.
 
 ### Flutter trend with sweep
 
