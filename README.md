@@ -260,23 +260,13 @@ At $\Lambda = 0$, the straight-wing model and the swept 2-DOF model should give 
 
 ### Divergence and flutter trends with sweep
 
-The table reports the divergence and flutter speeds for each sweep angle from −30° to +30°, taken from the `results.txt` file produced by the application. Divergence is expected to increase with backward sweep. [TODO: confirm in MATLAB.]
+The table reports the divergence and flutter speeds for each sweep angle from −30° to +30°, taken from the `results.txt` file produced by the application. Divergence is expected to increase with backward sweep. 
 
-| Λ | $V_{\text{div}}$ [m/s] | $V_{\text{flu}}$ [m/s] |
-|---|---|---|
-| −30° | | |
-| −25° | | |
-| −20° | | |
-| −15° | | |
-| −10° | | |
-| −5° | | |
-| 0° | | |
-| 5° | | |
-| 10° | | |
-| 15° | | |
-| 20° | | |
-| 25° | | |
-| 30° | | |
+| Λ | −30° | −25° | −20° | −15° | −10° | −5° | 0° | 5° | 10° | 15° | 20° | 25° | 30° |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $V_{\text{div}}$ [m/s] | | | | | | | | | | | | | |
+| $V_{\text{flu}}$ [m/s] | | | | | | | | | | | | | |
+
 ## Repository structure
 
 - `app_aeroelastic.m`: graphical application combining all the programmes.
